@@ -1,0 +1,27 @@
+{% extends 'admin/base_admin.html' %}
+{% block content %}
+<h3>{{ 'Sửa sách: ' + book.title if book else 'Thêm sách mới' }}</h3>
+<form method="post" enctype="multipart/form-data" class="bg-white p-4 rounded">
+  {{ form.hidden_tag() }}
+  <div class="row g-3">
+    <div class="col-md-8">
+      <div class="mb-2">{{ form.title.label }}{{ form.title(class="form-control") }}{% for e in form.title.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+      <div class="mb-2">{{ form.author.label }}{{ form.author(class="form-control") }}{% for e in form.author.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+      <div class="row mb-2">
+        <div class="col-md-6">{{ form.category_id.label }}{{ form.category_id(class="form-select") }}</div>
+        <div class="col-md-6">{{ form.publish_year.label }}{{ form.publish_year(class="form-control") }}{% for e in form.publish_year.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+      </div>
+      <div class="row mb-2">
+        <div class="col-md-6">{{ form.price.label }}{{ form.price(class="form-control") }}{% for e in form.price.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+        <div class="col-md-6">{{ form.stock.label }}{{ form.stock(class="form-control") }}{% for e in form.stock.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+      </div>
+      <div class="mb-3">{{ form.description.label }}{{ form.description(class="form-control", rows=3) }}</div>
+      <button class="btn btn-primary">Lưu</button> <a href="{{ url_for('admin_books') }}" class="btn btn-secondary">Huỷ</a>
+    </div>
+    <div class="col-md-4">
+      {{ form.cover_image.label }}{{ form.cover_image(class="form-control mt-2") }}{% for e in form.cover_image.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+      {% if book and book.cover_image %}<img src="{{ url_for('static', filename='uploads/' + book.cover_image) }}" class="img-fluid mt-3 rounded">{% endif %}
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'admin/base_admin.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Sách ({{ pagination.total }})</h3><a href="{{ url_for('admin_book_form') }}" class="btn btn-primary">+ Thêm sách</a></div>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-5"><input name="q" value="{{ q }}" class="form-control" placeholder="Tìm tên sách, tác giả..."></div>
+  <div class="col-md-3"><select name="category" class="form-select"><option value="">Mọi danh mục</option>{% for c in categories %}<option value="{{ c.id }}" {% if cat_id==c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><select name="stock" class="form-select"><option value="">Tồn kho</option><option value="in_stock" {% if stock_filter=='in_stock' %}selected{% endif %}>Còn hàng</option><option value="low_stock" {% if stock_filter=='low_stock' %}selected{% endif %}>Sắp hết ≤5</option><option value="out_of_stock" {% if stock_filter=='out_of_stock' %}selected{% endif %}>Hết hàng</option></select></div>
+  <div class="col-md-2"><button class="btn btn-outline-primary w-100">Lọc</button></div>
+</form>
+<table class="table bg-white">
+  <thead><tr><th>Tên sách / Tác giả</th><th>Danh mục</th><th>Giá</th><th>Tồn</th><th>Thao tác</th></tr></thead>
+  <tbody>
+    {% for b in pagination.items %}
+    <tr>
+      <td><strong>{{ b.title }}</strong><br><small class="text-muted">{{ b.author }}</small></td>
+      <td>{{ b.category.name }}</td><td>{{ b.price|vnd }}</td>
+      <td class="{% if b.stock == 0 %}text-danger fw-bold{% endif %}">{{ b.stock }}</td>
+      <td>
+        <a href="{{ url_for('admin_book_form', book_id=b.id) }}" class="btn btn-sm btn-link">Sửa</a>
+        <form method="post" action="{{ url_for('admin_book_delete', book_id=b.id) }}" class="d-inline" onsubmit="return confirm('Xoá sách này?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-link text-danger" {% if b.order_items %}disabled{% endif %}>Xoá</button></form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% for p in pagination.iter_pages() %}{% if p %}<a class="btn btn-sm {% if p==pagination.page %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{{ url_for('admin_books', page=p, q=q, category=cat_id, stock=stock_filter) }}">{{ p }}</a>{% endif %}{% endfor %}
+{% endblock %}

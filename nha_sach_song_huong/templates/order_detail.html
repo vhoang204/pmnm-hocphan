@@ -1,0 +1,18 @@
+<!-- templates/order_detail.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="bg-white p-4 rounded shadow-sm">
+  <h4>Đơn hàng #{{ order.id }} — <span class="badge bg-warning text-dark">{{ order.status }}</span></h4>
+  <p>Khách hàng: <strong>{{ order.customer_name }}</strong> ({{ order.phone }}) — {{ order.address }}</p>
+  <table class="table">
+    <thead><tr><th>Sách</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr></thead>
+    <tbody>
+      {% for it in order.items %}
+      <tr><td>{{ it.book.title }}</td><td>{{ it.unit_price|vnd }}</td><td>{{ it.quantity }}</td><td>{{ (it.unit_price * it.quantity)|vnd }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="text-end fw-bold fs-5 text-danger">Tổng thanh toán: {{ order.total|vnd }}</p>
+  <a href="{{ url_for('books') }}" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>
+{% endblock %}

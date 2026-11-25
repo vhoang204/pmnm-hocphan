@@ -1,0 +1,26 @@
+{% extends 'admin/base_admin.html' %}
+{% block content %}
+<h3>Danh mục sách ({{ cat_stats|length }})</h3>
+<div class="row g-4">
+  <div class="col-md-8">
+    <table class="table bg-white">
+      <thead><tr><th>Tên danh mục</th><th>Số sách</th><th>Thao tác</th></tr></thead>
+      <tbody>
+        {% for cat, cnt in cat_stats %}
+        <tr>
+          <td><a href="{{ url_for('admin_books', category=cat.id) }}">{{ cat.name }}</a></td><td>{{ cnt }}</td>
+          <td>
+            <a href="{{ url_for('admin_categories', edit=cat.id) }}" class="btn btn-sm btn-link">Sửa</a>
+            <form method="post" action="{{ url_for('admin_category_delete', cat_id=cat.id) }}" class="d-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-link text-danger">Xoá</button></form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="col-md-4 bg-white p-3 rounded h-100">
+    <h5>{{ 'Sửa danh mục' if edit_cat else 'Thêm danh mục' }}</h5>
+    <form method="post">{{ form.hidden_tag() }}<div class="mb-2">{{ form.name.label }}{{ form.name(class="form-control") }}{% for e in form.name.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div><button class="btn btn-primary">Lưu</button>{% if edit_cat %}<a href="{{ url_for('admin_categories') }}" class="btn btn-secondary">Huỷ</a>{% endif %}</form>
+  </div>
+</div>
+{% endblock %}

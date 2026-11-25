@@ -1,0 +1,21 @@
+<!-- templates/admin/orders.html -->
+{% extends 'admin/base_admin.html' %}
+{% block content %}
+<h3>Đơn hàng</h3>
+<div class="mb-3 d-flex gap-2">
+  <a href="{{ url_for('admin_orders') }}" class="btn btn-sm {% if not status %}btn-primary{% else %}btn-outline-secondary{% endif %}">Tất cả ({{ total_all }})</a>
+  {% for st in ['Chờ xác nhận', 'Đang giao', 'Hoàn tất', 'Đã huỷ'] %}
+    <a href="{{ url_for('admin_orders', status=st) }}" class="btn btn-sm {% if status==st %}btn-primary{% else %}btn-outline-secondary{% endif %}">{{ st }} ({{ status_counts.get(st, 0) }})</a>
+  {% endfor %}
+</div>
+<form method="get" class="d-flex gap-2 mb-3"><input type="hidden" name="status" value="{{ status }}"><input name="q" value="{{ q }}" class="form-control" placeholder="Mã đơn, tên khách hàng, số điện thoại..."><button class="btn btn-primary">Tìm</button></form>
+<table class="table bg-white">
+  <thead><tr><th>Mã</th><th>Ngày đặt</th><th>Khách hàng</th><th>Điện thoại</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+  <tbody>
+    {% for o in pagination.items %}
+    <tr><td><a href="{{ url_for('admin_order_detail', order_id=o.id) }}">#{{ o.id }}</a></td><td>{{ o.created_at.strftime('%d/%m/%Y') }}</td><td>{{ o.customer_name }}</td><td>{{ o.phone }}</td><td>{{ o.total|vnd }}</td><td><span class="badge bg-info text-dark">{{ o.status }}</span></td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<div class="fw-bold">{{ pagination.total }} đơn · tổng giá trị: <span class="text-danger">{{ filtered_sum|vnd }}</span></div>
+{% endblock %}

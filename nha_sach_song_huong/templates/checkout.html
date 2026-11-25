@@ -1,0 +1,36 @@
+<!-- templates/checkout.html -->
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-7">
+    <div class="bg-white p-4 rounded shadow-sm">
+      <h4>Thông tin khách hàng</h4>
+      <form method="post">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">{{ form.customer_name.label }}{{ form.customer_name(class="form-control") }}{% for e in form.customer_name.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+        <div class="row mb-3">
+          <div class="col-md-6">{{ form.phone.label }}{{ form.phone(class="form-control") }}{% for e in form.phone.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+          <div class="col-md-6">{{ form.email.label }}{{ form.email(class="form-control") }}{% for e in form.email.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+        </div>
+        <div class="mb-3">{{ form.address.label }}{{ form.address(class="form-control") }}{% for e in form.address.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
+        <div class="mb-3">{{ form.note.label }}{{ form.note(class="form-control") }}</div>
+        <div class="mb-3">{{ form.payment_method.label }}<div>{% for sub in form.payment_method %}<label class="me-3">{{ sub }} {{ sub.label.text }}</label>{% endfor %}</div></div>
+        <button class="btn btn-primary px-4">Xác nhận đặt hàng</button>
+        <a href="{{ url_for('cart') }}" class="btn btn-link">← Quay lại giỏ hàng</a>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="bg-white p-4 rounded shadow-sm">
+      <h5>Đơn hàng của bạn</h5>
+      {% for it in items %}<div class="d-flex justify-content-between my-2"><span>{{ it.book.title }} × {{ it.quantity }}</span><span>{{ it.line_total|vnd }}</span></div>{% endfor %}
+      <hr>
+      <div class="d-flex justify-content-between"><span>Tạm tính</span><span>{{ subtotal|vnd }}</span></div>
+      <div class="d-flex justify-content-between"><span>Phí giao hàng</span><span class="text-success">{{ 'Miễn phí' if shipping_fee == 0 else shipping_fee|vnd }}</span></div>
+      <small class="text-muted">Miễn phí khi tạm tính từ 200.000 ₫</small>
+      <hr>
+      <div class="d-flex justify-content-between fs-5 fw-bold"><span>Tổng thanh toán</span><span class="text-danger">{{ total|vnd }}</span></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

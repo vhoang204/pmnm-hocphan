@@ -1,0 +1,24 @@
+{% extends 'admin/base_admin.html' %}
+{% block content %}
+<h3>Tổng quan</h3>
+<div class="row g-3 my-3">
+  <div class="col-md-3"><div class="card p-3"><small>Đầu sách</small><h2>{{ total_books }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><small>Đơn chờ xác nhận</small><h2 class="text-warning">{{ pending_count }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><small>Doanh thu tháng</small><h2 class="text-success">{{ monthly_revenue|vnd }}</h2></div></div>
+  <div class="col-md-3"><div class="card p-3"><small>Sắp hết hàng</small><h2 class="text-danger">{{ low_stock_books|length }}</h2></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-md-8 bg-white p-3 rounded">
+    <h5>Đơn hàng mới nhất</h5>
+    <table class="table">
+      <thead><tr><th>Mã</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead>
+      <tbody>{% for o in recent_orders %}<tr><td><a href="{{ url_for('admin_order_detail', order_id=o.id) }}">#{{ o.id }}</a></td><td>{{ o.customer_name }}</td><td>{{ o.total|vnd }}</td><td><span class="badge bg-secondary">{{ o.status }}</span></td></tr>{% endfor %}</tbody>
+    </table>
+    <a href="{{ url_for('admin_orders') }}">Xem tất cả đơn hàng →</a>
+  </div>
+  <div class="col-md-4 bg-white p-3 rounded">
+    <h5>Sắp hết hàng (≤ 5)</h5>
+    {% for b in low_stock_books %}<div class="d-flex justify-content-between my-2"><a href="{{ url_for('admin_book_form', book_id=b.id) }}">{{ b.title }}</a><span class="text-danger fw-bold">{{ b.stock }}</span></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

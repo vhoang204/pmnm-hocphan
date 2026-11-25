@@ -1,0 +1,31 @@
+<!-- templates/admin/order_detail.html -->
+{% extends 'admin/base_admin.html' %}
+{% block content %}
+<h3>Đơn hàng #{{ order.id }} · {{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</h3>
+<div class="row g-4">
+  <div class="col-md-8 bg-white p-3 rounded">
+    <p><strong>{{ order.customer_name }}</strong> · {{ order.phone }}<br>{{ order.address }}<br>Thanh toán: {{ order.payment_method }}</p>
+    <table class="table">
+      <thead><tr><th>Sách</th><th>Đơn giá</th><th>SL</th><th>Thành tiền</th></tr></thead>
+      <tbody>{% for it in order.items %}<tr><td>{{ it.book.title }}</td><td>{{ it.unit_price|vnd }}</td><td>{{ it.quantity }}</td><td>{{ (it.unit_price*it.quantity)|vnd }}</td></tr>{% endfor %}</tbody>
+    </table>
+    <div class="text-end">Phí giao hàng: {{ 'Miễn phí' if order.shipping_fee==0 else order.shipping_fee|vnd }}<br><strong class="fs-5 text-danger">Tổng cộng: {{ order.total|vnd }}</strong></div>
+  </div>
+  <div class="col-md-4">
+    <div class="bg-white p-3 rounded mb-3">
+      <h5>Trạng thái: <span class="badge bg-warning text-dark">{{ order.status }}</span></h5>
+      {% if next_statuses %}
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="status" class="form-select my-2">{% for st in next_statuses %}<option value="{{ st }}">{{ st }}</option>{% endfor %}</select>
+        <button class="btn btn-primary w-100">Cập nhật</button>
+      </form>
+      {% endif %}
+    </div>
+    <div class="bg-white p-3 rounded">
+      <h5>Lịch sử</h5>
+      <ul class="list-unstyled mb-0">{% for h in order.histories %}<li>● {{ h.changed_at.strftime('%d/%m %H:%M') }} · {{ h.status }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>
+{% endblock %}
