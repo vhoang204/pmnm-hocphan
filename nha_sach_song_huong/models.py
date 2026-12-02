@@ -7,7 +7,7 @@ class Category(db.Model):
     __tablename__ = 'categories'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False, unique=True)
-    books = db.relationship('Book', backref='category', lazy=True)
+    books = db.relationship('Book', backref='category')
 
 class Book(db.Model):
     __tablename__ = 'books'
@@ -19,27 +19,27 @@ class Book(db.Model):
     price = db.Column(db.Integer, nullable=False)
     stock = db.Column(db.Integer, nullable=False, default=0)
     description = db.Column(db.Text, default='')
-    cover_image = db.Column(db.String(255), nullable=True)
+    cover_image = db.Column(db.String(255))
     category_id = db.Column(db.Integer, db.ForeignKey('categories.id'), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.now)
-    order_items = db.relationship('OrderItem', backref='book', lazy=True)
+    order_items = db.relationship('OrderItem', backref='book')
 
 class Order(db.Model):
     __tablename__ = 'orders'
     id = db.Column(db.Integer, primary_key=True)
     customer_name = db.Column(db.String(150), nullable=False)
     phone = db.Column(db.String(15), nullable=False)
-    email = db.Column(db.String(150), nullable=True)
+    email = db.Column(db.String(150))
     address = db.Column(db.String(255), nullable=False)
-    note = db.Column(db.Text, nullable=True)
+    note = db.Column(db.Text)
     payment_method = db.Column(db.String(50), nullable=False)
     subtotal = db.Column(db.Integer, nullable=False)
     shipping_fee = db.Column(db.Integer, nullable=False)
     total = db.Column(db.Integer, nullable=False)
     status = db.Column(db.String(50), default='Chờ xác nhận')
     created_at = db.Column(db.DateTime, default=datetime.now)
-    items = db.relationship('OrderItem', backref='order', lazy=True, cascade='all, delete-orphan')
-    histories = db.relationship('OrderHistory', backref='order', lazy=True, cascade='all, delete-orphan')
+    items = db.relationship('OrderItem', backref='order', cascade='all, delete-orphan')
+    histories = db.relationship('OrderHistory', backref='order', cascade='all, delete-orphan')
 
 class OrderItem(db.Model):
     __tablename__ = 'order_items'

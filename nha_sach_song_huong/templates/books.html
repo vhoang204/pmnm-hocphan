@@ -5,14 +5,11 @@
   <div class="col-md-3">
     <select name="category" class="form-select">
       <option value="">Mọi danh mục</option>
-      {% for c in categories %}
-        <option value="{{ c.id }}" {% if cat_id == c.id %}selected{% endif %}>{{ c.name }}</option>
-      {% endfor %}
+      {% for c in categories %}<option value="{{ c.id }}" {% if cat_id == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
     </select>
   </div>
   <div class="col-md-2"><button class="btn btn-primary w-100">Lọc</button></div>
 </form>
-
 <div class="row row-cols-1 row-cols-md-3 g-4">
   {% for b in books %}
   <div class="col">

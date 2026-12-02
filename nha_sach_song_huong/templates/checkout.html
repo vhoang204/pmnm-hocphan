@@ -1,4 +1,3 @@
-<!-- templates/checkout.html -->
 {% extends 'base.html' %}
 {% block content %}
 <div class="row g-4">
@@ -14,7 +13,7 @@
         </div>
         <div class="mb-3">{{ form.address.label }}{{ form.address(class="form-control") }}{% for e in form.address.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}</div>
         <div class="mb-3">{{ form.note.label }}{{ form.note(class="form-control") }}</div>
-        <div class="mb-3">{{ form.payment_method.label }}<div>{% for sub in form.payment_method %}<label class="me-3">{{ sub }} {{ sub.label.text }}</label>{% endfor %}</div></div>
+        <div class="mb-3">{{ form.payment_method.label(class="d-block") }}{% for sub in form.payment_method %}<label class="me-3">{{ sub }} {{ sub.label.text }}</label>{% endfor %}</div>
         <button class="btn btn-primary px-4">Xác nhận đặt hàng</button>
         <a href="{{ url_for('cart') }}" class="btn btn-link">← Quay lại giỏ hàng</a>
       </form>

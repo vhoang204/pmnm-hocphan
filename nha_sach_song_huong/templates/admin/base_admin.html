@@ -12,7 +12,7 @@
     <a href="{{ url_for('books') }}" class="nav-link text-info mt-auto">← Trang bán hàng</a>
   </div>
   <div class="flex-grow-1 p-4 bg-light">
-    {% with messages = get_flashed_messages(with_categories=true) %}{% for cat, msg in messages %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}
     {% block content %}{% endblock %}
   </div>
 </div>

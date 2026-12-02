@@ -11,20 +11,17 @@
     <a class="navbar-brand fw-bold" href="{{ url_for('books') }}">📖 Nhà sách Sông Hương</a>
     <div class="d-flex align-items-center gap-4">
       <a class="nav-link text-white" href="{{ url_for('books') }}">Sách</a>
-      <a class="nav-link text-white position-relative" href="{{ url_for('cart') }}">
-        🛒 Giỏ hàng
-        <span class="badge rounded-pill bg-warning text-dark ms-1">{{ cart_count }}</span>
+      <a class="nav-link text-white" href="{{ url_for('cart') }}">
+        🛒 Giỏ hàng <span class="badge rounded-pill bg-warning text-dark ms-1">{{ cart_count }}</span>
       </a>
       <a class="btn btn-sm btn-outline-light" href="{{ url_for('admin_dashboard') }}">Quản trị</a>
     </div>
   </div>
 </nav>
 <div class="container my-4">
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for cat, msg in messages %}
-      <div class="alert alert-{{ cat }} alert-dismissible fade show">{{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-    {% endfor %}
-  {% endwith %}
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ cat }} alert-dismissible fade show">{{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endfor %}
   {% block content %}{% endblock %}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -20,9 +20,7 @@
           </div>
         </td>
         <td class="fw-bold">{{ it.line_total|vnd }}</td>
-        <td>
-          <form method="post" action="{{ url_for('cart_update', book_id=it.book.id) }}" onsubmit="return confirm('Xoá sách này khỏi giỏ?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="remove"><button class="btn btn-sm text-danger">✕ Xoá</button></form>
-        </td>
+        <td><form method="post" action="{{ url_for('cart_update', book_id=it.book.id) }}" onsubmit="return confirm('Xoá sách này khỏi giỏ?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="remove"><button class="btn btn-sm text-danger">✕ Xoá</button></form></td>
       </tr>
     {% endfor %}
     </tbody>
